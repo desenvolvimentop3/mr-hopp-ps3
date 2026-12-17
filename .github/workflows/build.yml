@@ -1,0 +1,16 @@
+name: Compilar PS3 PKG
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ps3dev/ps3dev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar PKG do PS3
+        run: make pkg
+      - name: Salvar arquivo PKG
+        uses: actions/upload-artifact@v4
+        with:
+          name: MrHopp_PS3_PKG
+          path: "*.pkg"
