@@ -9,14 +9,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compilar e Empacotar PS3
         run: |
+          INC=$(dirname $(dirname $(find / -name "pad.h" 2>/dev/null | head -n 1)))
+          LIB=$(dirname $(find / -name "libio.a" 2>/dev/null | head -n 1))
           export PS3DEV=/usr/local/ps3dev
           export PSL1GHT=$PS3DEV/psl1ght
           export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PSL1GHT/bin
-          ppu-gcc source/main.c -I$PSL1GHT/ppu/include -I$PS3DEV/portlibs/ppu/include -L$PSL1GHT/ppu/lib -L$PS3DEV/portlibs/ppu/lib -lrt -llv2 -lio -lm -o mr_hopp_ps3.elf
+          ppu-gcc source/main.c -I"$INC" -L"$LIB" -lrt -llv2 -lio -lm -o mr_hopp_ps3.elf
           make_self_npdrm mr_hopp_ps3.elf EBOOT.BIN UP0001-MRHOPP001_00-0000000000000000
           mkdir -p pkg/USRDIR
           cp EBOOT.BIN pkg/USRDIR/
-          sfo.py --title "Mr. Hopps Playhouse PS3" --appid "MRHOPP001" -f $PSL1GHT/bin/sfo.xml pkg/PARAM.SFO
+          sfo.py --title "Mr. Hopps Playhouse PS3" --appid "MRHOPP001" -f $(find / -name "sfo.xml" 2>/dev/null | head -n 1) pkg/PARAM.SFO
           pkg.py --contentid UP0001-MRHOPP001_00-0000000000000000 pkg/ mr_hopp_ps3.pkg
       - name: Salvar arquivo PKG
         uses: actions/upload-artifact@v4
