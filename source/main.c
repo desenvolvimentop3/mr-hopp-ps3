@@ -1,4 +1,4 @@
-#include <ppu-lv2.h>
+#include <ppu-types.h>
 #include <io/pad.h>
 #include <sysmodule/sysmodule.h>
 #include <stdio.h>
