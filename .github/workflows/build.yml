@@ -17,11 +17,9 @@ jobs:
           make_self_npdrm mr_hopp_ps3.elf EBOOT.BIN UP0001-MRHOPP001_00-0000000000000000
           mkdir -p pkg/USRDIR
           cp EBOOT.BIN pkg/USRDIR/
-          SFO=$(find / -name "sfo.py" 2>/dev/null | head -n 1)
-          PKG=$(find / -name "pkg.py" 2>/dev/null | head -n 1)
-          XML=$(find / -name "sfo.xml" 2>/dev/null | head -n 1)
-          python3 "$SFO" --title "Mr. Hopps Playhouse PS3" --appid "MRHOPP001" -f "$XML" pkg/PARAM.SFO
-          python3 "$PKG" --contentid UP0001-MRHOPP001_00-0000000000000000 pkg/ mr_hopp_ps3.pkg
+          git clone --depth 1 https://github.com /tmp/ps3py
+          python3 /tmp/ps3py/sfo.py --title "Mr. Hopps Playhouse PS3" --appid "MRHOPP001" -f /tmp/ps3py/sfo.xml pkg/PARAM.SFO
+          python3 /tmp/ps3py/pkg.py --contentid UP0001-MRHOPP001_00-0000000000000000 pkg/ mr_hopp_ps3.pkg
       - name: Salvar arquivo PKG
         uses: actions/upload-artifact@v4
         with:
