@@ -9,12 +9,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compilar e Empacotar PS3
         run: |
+          GCC=$(find / -name "ppu-gcc" 2>/dev/null | head -n 1)
+          export PATH=$PATH:$(dirname "$GCC"):$(dirname $(find / -name "pkg.py" 2>/dev/null | head -n 1))
           INC=$(dirname $(dirname $(find / -name "pad.h" 2>/dev/null | head -n 1)))
           LIB=$(dirname $(find / -name "libio.a" 2>/dev/null | head -n 1))
-          export PS3DEV=/usr/local/ps3dev
-          export PSL1GHT=$PS3DEV/psl1ght
-          export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PSL1GHT/bin
-          ppu-gcc source/main.c -I"$INC" -L"$LIB" -lrt -llv2 -lio -lm -o mr_hopp_ps3.elf
+          "$GCC" source/main.c -I"$INC" -L"$LIB" -lrt -llv2 -lio -lm -o mr_hopp_ps3.elf
           make_self_npdrm mr_hopp_ps3.elf EBOOT.BIN UP0001-MRHOPP001_00-0000000000000000
           mkdir -p pkg/USRDIR
           cp EBOOT.BIN pkg/USRDIR/
